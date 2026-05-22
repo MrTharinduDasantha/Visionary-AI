@@ -28,7 +28,6 @@ export const generateImage = async ({
     n,
     size,
     quality,
-    response_format: "b64_json", // easier to forward to Cloudinary
   });
 
   // Return array of base64-encoded image strings
@@ -55,7 +54,6 @@ export const generateVariations = async (
     image: file,
     n,
     size,
-    response_format: "b64_json",
   });
 
   return response.data.map((item) => item.b64_json);
@@ -87,7 +85,6 @@ export const inpaintImage = async ({
     prompt,
     n: 1,
     size,
-    response_format: "b64_json",
   });
 
   return response.data[0].b64_json;
@@ -109,8 +106,7 @@ export const enhancePrompt = async (rawPrompt) => {
       { role: "system", content: systemMessage },
       { role: "user", content: rawPrompt },
     ],
-    temperature: 0.85,
-    max_tokens: 250,
+    max_completion_tokens: 250,
   });
 
   return completion.choices[0].message.content.trim();

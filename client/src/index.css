@@ -1,1 +1,302 @@
+/* ==========================================================
+   Visionary AI — Global Stylesheet
+   Tailwind v4 with @theme tokens (CSS-first config)
+   Dark violet / cyan / magenta cosmic palette
+   ========================================================== */
+
 @import "tailwindcss";
+
+/* ----------------------------------------------------------
+   🎨 Design Tokens (Tailwind v4 @theme directive)
+   These become utility classes automatically (e.g. bg-bg-base,
+   text-violet-glow, border-surface-2, etc.)
+---------------------------------------------------------- */
+@theme {
+  /* Backgrounds */
+  --color-bg-base: #08070d;
+  --color-bg-deep: #050309;
+  --color-bg-midnight: #0e0b1a;
+
+  /* Surfaces */
+  --color-surface-1: #13101f;
+  --color-surface-2: #171225;
+  --color-surface-3: #1f1830;
+  --color-surface-hover: #221a36;
+
+  /* Borders / dividers */
+  --color-border-soft: #2a2140;
+  --color-border-strong: #3a2c5a;
+
+  /* Brand accents */
+  --color-violet-glow: #a855f7;
+  --color-violet-deep: #7c3aed;
+  --color-violet-soft: #c4b5fd;
+
+  --color-cyan-glow: #22d3ee;
+  --color-cyan-deep: #0891b2;
+
+  --color-magenta-glow: #ec4899;
+  --color-magenta-deep: #be185d;
+
+  /* Text */
+  --color-text-pearl: #f5f3ff;
+  --color-text-muted: #a89fbc;
+  --color-text-dim: #6b6285;
+
+  /* Semantic */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Typography */
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* Shadows / glows */
+  --shadow-glow-violet: 0 0 40px -10px rgba(168, 85, 247, 0.55);
+  --shadow-glow-cyan: 0 0 40px -10px rgba(34, 211, 238, 0.55);
+  --shadow-glow-magenta: 0 0 40px -10px rgba(236, 72, 153, 0.55);
+}
+
+/* ----------------------------------------------------------
+   🌐 Base resets & body
+---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-pearl);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(168, 85, 247, 0.1),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(34, 211, 238, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(236, 72, 153, 0.06),
+      transparent 40%
+    );
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------
+   🎚️ Custom scrollbar — slim, dark, on-brand
+---------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-violet-deep),
+    var(--color-magenta-deep)
+  );
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--color-violet-glow),
+    var(--color-magenta-glow)
+  );
+}
+
+/* ----------------------------------------------------------
+   ✍️ Selection
+---------------------------------------------------------- */
+::selection {
+  background: rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------
+   ✨ Utility component classes
+---------------------------------------------------------- */
+@layer components {
+  /* Brand gradient text */
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      var(--color-violet-glow) 0%,
+      var(--color-magenta-glow) 50%,
+      var(--color-cyan-glow) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: linear-gradient(
+      180deg,
+      rgba(23, 18, 37, 0.85) 0%,
+      rgba(13, 10, 25, 0.85) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border-soft);
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-xl text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(
+      135deg,
+      var(--color-violet-glow) 0%,
+      var(--color-magenta-glow) 100%
+    );
+    box-shadow: var(--shadow-glow-violet);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px -5px rgba(168, 85, 247, 0.7);
+  }
+
+  /* Outline / ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium rounded-xl transition-all duration-300;
+    color: var(--color-text-pearl);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-border-soft);
+  }
+  .btn-ghost:hover {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: var(--color-violet-glow);
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl outline-none transition-all duration-300;
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-border-soft);
+    color: var(--color-text-pearl);
+  }
+  .input-field:focus {
+    border-color: var(--color-violet-glow);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+  }
+  .input-field::placeholder {
+    color: var(--color-text-dim);
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-2xl overflow-hidden;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border-soft);
+    transition: all 0.3s ease;
+  }
+  .card:hover {
+    border-color: var(--color-border-strong);
+  }
+}
+
+/* ----------------------------------------------------------
+   🌀 Keyframe animations
+---------------------------------------------------------- */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.25) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* ----------------------------------------------------------
+   🍞 React-Toastify dark-theme overrides
+---------------------------------------------------------- */
+.Toastify__toast {
+  background: var(--color-surface-2) !important;
+  color: var(--color-text-pearl) !important;
+  border: 1px solid var(--color-border-soft) !important;
+  border-radius: var(--radius-md) !important;
+}
+.Toastify__progress-bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-violet-glow),
+    var(--color-magenta-glow)
+  ) !important;
+}
