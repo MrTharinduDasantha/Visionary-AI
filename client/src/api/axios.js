@@ -5,8 +5,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const api = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_URL || "https://visionary-ai-theta.vercel.app/api",
+  baseURL: import.meta.env.VITE_API_URL,
   withCredentials: true, // include cookies (JWT lives there)
 });
 
