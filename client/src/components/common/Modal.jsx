@@ -49,7 +49,7 @@ const Modal = ({
             animate="visible"
             exit="exit"
             onClick={closeOnBackdrop ? onClose : undefined}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-black/75"
           />
           <motion.div
             variants={modalVariants}

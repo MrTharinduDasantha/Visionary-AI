@@ -51,7 +51,7 @@ const HeroSlider = () => {
   const slide = slides[index];
 
   return (
-    <section className="relative h-[88vh] min-h-[600px] max-h-[900px] w-full overflow-hidden">
+    <section className="relative h-[90vh] min-h-[600px] max-h-[900px] w-full overflow-hidden">
       {/* Background slide with cross-fade */}
       <AnimatePresence mode="wait">
         <motion.div

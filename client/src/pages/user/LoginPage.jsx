@@ -18,7 +18,6 @@ import { toast } from "react-toastify";
 import { loginUser } from "../../app/features/authSlice";
 import { useAuth } from "../../hooks/useAuth";
 import authBg from "../../assets/auth-bg.jpg";
-import logo from "../../assets/logo.png";
 
 const schema = yup.object({
   email: yup
@@ -78,13 +77,6 @@ const LoginPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
-          <Link to="/" className="inline-flex items-center gap-2 mb-8">
-            <img src={logo} alt="Visionary AI" className="h-10" />
-            <span className="text-xl font-bold text-gradient">
-              Visionary AI
-            </span>
-          </Link>
-
           <h1 className="text-3xl sm:text-4xl font-bold mb-2">
             Welcome back ✨
           </h1>
@@ -153,6 +145,15 @@ const LoginPage = () => {
               Create one
             </Link>
           </p>
+
+          <div className="mt-6 pt-5 border-t border-[var(--color-border-soft)] text-center">
+            <Link
+              to="/admin/login"
+              className="text-sm text-[var(--color-text-muted)] hover:text-white transition-colors"
+            >
+              Admin Console →
+            </Link>
+          </div>
         </motion.div>
       </div>
 

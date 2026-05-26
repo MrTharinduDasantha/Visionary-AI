@@ -7,7 +7,6 @@ import { HiOutlineArrowLeft } from "react-icons/hi";
 import { toast } from "react-toastify";
 
 import { authAPI } from "../../api/auth.api";
-import logo from "../../assets/logo.png";
 
 const OtpVerifyPage = () => {
   const navigate = useNavigate();
@@ -104,11 +103,6 @@ const OtpVerifyPage = () => {
           className="inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)] hover:text-white mb-6 transition-colors"
         >
           <HiOutlineArrowLeft /> Back
-        </Link>
-
-        <Link to="/" className="inline-flex items-center gap-2 mb-6">
-          <img src={logo} alt="Visionary AI" className="h-9" />
-          <span className="text-lg font-bold text-gradient">Visionary AI</span>
         </Link>
 
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">Enter the code</h1>

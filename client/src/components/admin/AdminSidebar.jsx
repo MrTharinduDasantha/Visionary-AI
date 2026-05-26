@@ -43,9 +43,8 @@ const AdminSidebar = ({ open, onClose }) => {
     <div className="h-full flex flex-col bg-[var(--color-bg-midnight)] border-r border-[var(--color-border-soft)]">
       {/* Brand */}
       <div className="flex items-center justify-between p-5 border-b border-[var(--color-border-soft)]">
-        <Link to="/admin/dashboard" className="flex items-center gap-2.5">
-          <img src={logo} alt="Visionary AI" className="h-9" />
-          <span className="text-lg font-bold text-gradient">Visionary AI</span>
+        <Link to="/admin/dashboard">
+          <img src={logo} alt="Visionary AI" className="h-12" />
         </Link>
         <button
           onClick={onClose}
@@ -103,9 +102,6 @@ const AdminSidebar = ({ open, onClose }) => {
       <div className="p-4 border-t border-[var(--color-border-soft)]">
         <p className="text-[10px] uppercase tracking-wider text-[var(--color-text-dim)] mb-1">
           Administrator Console
-        </p>
-        <p className="text-xs text-[var(--color-text-muted)]">
-          v1.0.0 · Production
         </p>
       </div>
     </div>

@@ -15,7 +15,6 @@ import {
 import { toast } from "react-toastify";
 
 import { authAPI } from "../../api/auth.api";
-import logo from "../../assets/logo.png";
 
 const schema = yup.object({
   password: yup
@@ -33,6 +32,7 @@ const ResetPasswordPage = () => {
   const location = useLocation();
   const { email, otp } = location.state || {};
   const [showPwd, setShowPwd] = useState(false);
+  const [showConfirmPwd, setShowConfirmPwd] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const {
@@ -75,11 +75,6 @@ const ResetPasswordPage = () => {
           <HiOutlineArrowLeft /> Back to login
         </Link>
 
-        <Link to="/" className="inline-flex items-center gap-2 mb-6">
-          <img src={logo} alt="Visionary AI" className="h-9" />
-          <span className="text-lg font-bold text-gradient">Visionary AI</span>
-        </Link>
-
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">
           Set a new password
         </h1>
@@ -114,11 +109,18 @@ const ResetPasswordPage = () => {
             error={errors.confirmPassword?.message}
           >
             <input
-              type={showPwd ? "text" : "password"}
+              type={showConfirmPwd ? "text" : "password"}
               {...register("confirmPassword")}
               placeholder="Re-enter password"
               className="input-field pl-10"
             />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPwd((s) => !s)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-white"
+            >
+              {showConfirmPwd ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+            </button>
           </Field>
 
           <button

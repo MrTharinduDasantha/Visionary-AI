@@ -63,7 +63,7 @@ const MenuItem = ({ label, onClick, loading }) => (
     disabled={loading}
     className="flex items-center justify-between w-full px-4 py-2.5 text-sm text-white hover:bg-[var(--color-violet-glow)]/15 transition-colors disabled:opacity-60"
   >
-    {label}
+    <span className="mr-2">{label}</span>
     {loading && (
       <span className="w-3 h-3 rounded-full border-2 border-white/30 border-t-white animate-spin" />
     )}

@@ -20,7 +20,6 @@ import { toast } from "react-toastify";
 import { registerUser } from "../../app/features/authSlice";
 import { useAuth } from "../../hooks/useAuth";
 import authBg from "../../assets/auth-bg.jpg";
-import logo from "../../assets/logo.png";
 
 const schema = yup.object({
   name: yup
@@ -48,6 +47,7 @@ const RegisterPage = () => {
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState("");
   const [showPwd, setShowPwd] = useState(false);
+  const [confirmShowPwd, setConfirmShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
   const fileRef = useRef(null);
 
@@ -96,13 +96,6 @@ const RegisterPage = () => {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md"
         >
-          <Link to="/" className="inline-flex items-center gap-2 mb-8">
-            <img src={logo} alt="Visionary AI" className="h-10" />
-            <span className="text-xl font-bold text-gradient">
-              Visionary AI
-            </span>
-          </Link>
-
           <h1 className="text-3xl sm:text-4xl font-bold mb-2">
             Create your account ✨
           </h1>
@@ -201,11 +194,18 @@ const RegisterPage = () => {
               error={errors.confirmPassword?.message}
             >
               <input
-                type={showPwd ? "text" : "password"}
+                type={confirmShowPwd ? "text" : "password"}
                 {...register("confirmPassword")}
                 placeholder="Re-enter password"
                 className="input-field pl-10"
               />
+              <button
+                type="button"
+                onClick={() => setConfirmShowPwd((s) => !s)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-white"
+              >
+                {confirmShowPwd ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+              </button>
             </Field>
 
             <button

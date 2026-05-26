@@ -59,11 +59,6 @@ const ForgotPasswordPage = () => {
           <HiOutlineArrowLeft /> Back to login
         </Link>
 
-        <Link to="/" className="inline-flex items-center gap-2 mb-6">
-          <img src={logo} alt="Visionary AI" className="h-9" />
-          <span className="text-lg font-bold text-gradient">Visionary AI</span>
-        </Link>
-
         <h1 className="text-2xl sm:text-3xl font-bold mb-2">
           Forgot your password?
         </h1>

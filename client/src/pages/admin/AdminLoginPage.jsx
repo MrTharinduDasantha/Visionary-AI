@@ -73,12 +73,6 @@ const AdminLoginPage = () => {
       >
         {/* Branding */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-4">
-            <img src={logo} alt="Visionary AI" className="h-10" />
-            <span className="text-xl font-bold text-gradient">
-              Visionary AI
-            </span>
-          </Link>
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider"
             style={{
@@ -109,7 +103,7 @@ const AdminLoginPage = () => {
               <input
                 type="email"
                 {...register("email")}
-                placeholder="admin@visionary-ai.com"
+                placeholder="admin@example.com"
                 className="input-field pl-10"
                 autoComplete="email"
               />

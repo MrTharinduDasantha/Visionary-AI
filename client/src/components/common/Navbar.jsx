@@ -26,6 +26,7 @@ const navLinks = [
   { to: "/community", label: "Community" },
   { to: "/pricing", label: "Pricing" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
 
 const Navbar = () => {
@@ -54,16 +55,16 @@ const Navbar = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         scrolled
-          ? "bg-[#08070d]/85 backdrop-blur-xl border-b border-[var(--color-border-soft)]"
-          : "bg-transparent"
+          ? "bg-[#08070d]/85 backdrop-blur-xl border-[var(--color-border-soft)]"
+          : "bg-transparent border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Logo */}
         <Link to="/">
-          <img src={logo} alt="Visionary AI" className="h-8 sm:h-10 w-auto" />
+          <img src={logo} alt="Visionary AI" className="h-10 sm:h-12 w-auto" />
         </Link>
 
         {/* Desktop Links */}

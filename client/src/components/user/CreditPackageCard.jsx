@@ -34,17 +34,6 @@ const CreditPackageCard = ({ pack, onSelect, isProcessing }) => {
         background: "var(--color-surface-2)",
       }}
     >
-      {/* Glow effect */}
-      <div
-        className="absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--color-violet-glow), var(--color-magenta-glow), var(--color-cyan-glow))",
-          filter: "blur(20px)",
-          zIndex: -1,
-        }}
-      />
-
       {pack.bestValue && (
         <div
           className="absolute top-4 right-4 z-10 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white"

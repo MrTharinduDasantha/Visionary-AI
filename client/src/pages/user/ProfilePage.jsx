@@ -36,6 +36,8 @@ const ProfilePage = () => {
   // Password form
   const [pwd, setPwd] = useState({ current: "", new: "", confirm: "" });
   const [showPwd, setShowPwd] = useState(false);
+  const [showNewPwd, setShowNewPwd] = useState(false);
+  const [showConfirmPwd, setShowConfirmPwd] = useState(false);
   const [savingPwd, setSavingPwd] = useState(false);
 
   // Delete account
@@ -213,6 +215,7 @@ const ProfilePage = () => {
                   type={showPwd ? "text" : "password"}
                   value={pwd.current}
                   onChange={(e) => setPwd({ ...pwd, current: e.target.value })}
+                  placeholder="••••••••"
                   className="input-field pr-12"
                   required
                 />
@@ -226,22 +229,42 @@ const ProfilePage = () => {
               </div>
             </Field>
             <Field label="New Password">
-              <input
-                type={showPwd ? "text" : "password"}
-                value={pwd.new}
-                onChange={(e) => setPwd({ ...pwd, new: e.target.value })}
-                className="input-field"
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showNewPwd ? "text" : "password"}
+                  value={pwd.new}
+                  onChange={(e) => setPwd({ ...pwd, new: e.target.value })}
+                  placeholder="••••••••"
+                  className="input-field"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowNewPwd((s) => !s)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-white"
+                >
+                  {showNewPwd ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+                </button>
+              </div>
             </Field>
             <Field label="Confirm New Password">
-              <input
-                type={showPwd ? "text" : "password"}
-                value={pwd.confirm}
-                onChange={(e) => setPwd({ ...pwd, confirm: e.target.value })}
-                className="input-field"
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showConfirmPwd ? "text" : "password"}
+                  value={pwd.confirm}
+                  onChange={(e) => setPwd({ ...pwd, confirm: e.target.value })}
+                  placeholder="••••••••"
+                  className="input-field"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPwd((s) => !s)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-white"
+                >
+                  {showConfirmPwd ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+                </button>
+              </div>
             </Field>
           </div>
 

@@ -152,7 +152,7 @@ const PackageForm = ({ initial, onSaved, onCancel }) => {
               }
             }}
             className="input-field flex-1"
-            placeholder='e.g. "Priority generation queue"'
+            placeholder='E.g. "Priority generation queue"'
           />
           <button
             type="button"

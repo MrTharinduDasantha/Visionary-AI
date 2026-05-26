@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
         {/* Global toast notifications — dark-theme styled in index.css */}
         <ToastContainer
-          position="top-right"
+          position="bottom-right"
           autoClose={3500}
           hideProgressBar={false}
           newestOnTop

@@ -12,16 +12,16 @@ const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24 border-t border-[var(--color-border-soft)] bg-[var(--color-bg-deep)]">
+    <footer className="relative mt-24 border-t border-[var(--color-border-soft)] overflow-hidden">
       {/* Decorative glow */}
       <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[var(--color-violet-glow)]/10 rounded-full blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/">
-              <img src={logo} alt="Visionary AI" className="h-10" />
+              <img src={logo} alt="Visionary AI" className="h-12" />
             </Link>
             <p className="text-[var(--color-text-muted)] text-sm leading-relaxed mt-6 mb-6 max-w-sm">
               Where imagination becomes image. Generate stunning AI artwork from
